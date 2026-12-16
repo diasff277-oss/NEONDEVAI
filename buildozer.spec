@@ -12,7 +12,6 @@ requirements = python3,kivy==2.3.0
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
-android.api = 33
 android.build_tools_version = 35.0.0
 [buildozer]
 log_level = 2
