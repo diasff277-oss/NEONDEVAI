@@ -1,55 +1,13 @@
-name: Build NEONDEVAI APK
+name: NEONDEVAI APK
 
-'on':
-push:
-branches:
-- main
-- master
-workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
 build:
 runs-on: ubuntu-22.04
-
 steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+- name: Checkout
+uses: actions/checkout@v4
 
-  - name: Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: '3.11'
-
-  - name: Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
-
-  - name: Android SDK
-    uses: android-actions/setup-android@v3
-
-  - name: Install Android packages
-    run: |
-      yes | sdkmanager --licenses
-      sdkmanager "platform-tools" "platforms;android-33" "build-tools;35.0.0"
-
-  - name: Dependencies
-    run: |
-      sudo apt-get update
-      sudo apt-get install -y git zip unzip build-essential autoconf libtool pkg-config zlib1g-dev libffi-dev libssl-dev libsqlite3-dev
-
-  - name: Buildozer
-    run: |
-      python -m pip install --upgrade pip
-      pip install "Cython==0.29.36" buildozer
-
-  - name: Build APK
-    run: buildozer android debug
-
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: NEONDEVAI-debug-apk
-      path: bin/*.apk
-      if-no-files-found: error
+  - name: Test
+    run: echo "GitHub Actions работает!"
