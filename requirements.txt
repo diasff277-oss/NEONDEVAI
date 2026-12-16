@@ -1,4 +1,1 @@
-fastapi
-uvicorn[standard]
-requests
-pydantic
+kivy==2.3.0
