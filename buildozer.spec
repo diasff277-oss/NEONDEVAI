@@ -1,4 +1,7 @@
 [app]
+android.api = 33
+android.sdk_path = /usr/local/lib/android/sdk
+android.skip_update = True
 title = NEONDEVAI
 package.name = neondevai
 package.domain = org.neondevai
