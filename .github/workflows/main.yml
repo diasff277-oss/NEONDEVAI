@@ -26,18 +26,29 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android command line tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y android-sdk
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-33
+            build-tools;35.0.0
 
-      - name: Configure Android SDK
+      - name: Fix SDK path for Buildozer
         run: |
-          echo "ANDROID_HOME=/usr/lib/android-sdk" >> $GITHUB_ENV
-          echo "/usr/lib/android-sdk/platform-tools" >> $GITHUB_PATH
+          echo "ANDROID_HOME=$ANDROID_HOME" >> $GITHUB_ENV
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found"
+            exit 1
+          fi
+          ln -sf "$SDKMANAGER" "$ANDROID_HOME/tools/bin/sdkmanager"
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
 
       - name: Install system dependencies
         run: |
+          sudo apt-get update
           sudo apt-get install -y \
             git zip unzip \
             build-essential \
