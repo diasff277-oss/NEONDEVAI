@@ -15,10 +15,12 @@ fullscreen = 0
 android.permissions = INTERNET
 android.api = 33
 android.minapi = 23
+
 android.sdk_path = /usr/local/lib/android/sdk
-android.ndk_path = /usr/local/lib/android/ndk
+android.ndk_path = /home/runner/.buildozer/android/platform/android-ndk-r28c
+
 android.build_tools_version = 35.0.0
-android.skip_update = True
+android.skip_update = False
 
 [buildozer]
 log_level = 2
